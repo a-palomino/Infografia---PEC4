@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="styles/style.css">
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <script src="scripts/script.js" defer></script>
+    <script src="scripts/script.js" defer></script> <!--No cargamos el contenido del DOM hasta que se ha ejecutado-->
 </head>
 <body>
     <header class="d-flex flex-wrap justify-content-center py-3 mb-4 px-2 border-bottom theme-success">
@@ -36,22 +36,64 @@
         <section class="intro">
             <p class="eyebrow">DATOS Y CLIMA</p>
             <h2 class="subtitle">Emisiones de CO₂ en el mundo</h2>
-            <p>Explora las emisiones territoriales por país y año. Selecciona la métrica para comparar emisiones totales o emisiones por habitante.</p>
+            <p>Las emisiones de CO₂ representan un serio problema para la salud del planet, contribuye a incrementar el calentamiento global y la calidad local de aire.
+            En esta visualización podrás explora las emisiones que emiten los países, desde las emisiones totales, las que se producen por habitante, el porcentaje total de cada país y también en función del PIB ajustado a la inflación.
+            Selecciona una métrica y un año para explorarlo tanto en un mapa cloroplético como en un gráfico de lineas en el cuál filtrar por año y país.</p>
         </section>
         <section class="map-panel" aria-labelledby="map-title">
             <div class="map-heading">
-                <div><h3 id="map-title">Mapa por país</h3><p id="status" role="status">Cargando datos…</p></div>
+                <div><h3 id="map-title" class="map-title">Mapa por país</h3>
+                    <p id="status" class="status" role="status">Cargando datos…</p>
+                </div>
                 <div class="controls">
                     <label for="year">Año</label><select id="year" disabled></select>
                     <label for="metric">Métrica</label>
                     <select id="metric" disabled>
                         <option value="co2">Emisiones totales (Mt)</option>
                         <option value="co2_per_capita">Por habitante (t)</option>
+                        <option value="share_global_co2">Porcentaje del CO₂ global (%)</option>
+                        <option value="co2_per_gdp">CO₂ por unidad de PIB (kg / $)</option>
+                        <option value="population">Población (personas)</option>
+                        <option value="gdp">PIB real (US$)</option>
                     </select>
                 </div>
             </div>
             <div id="co2-map" aria-label="Mapa mundial de emisiones de CO₂ por país"></div>
             <p class="source">Fuente: Dataset limpio proporcionado por el cliente para el proyecto.</p>
+            <details class="metric-notes">
+                <summary>Qué representa cada indicador</summary>
+                <ul>
+                    <li><strong>Emisiones totales (co2):</strong> CO₂ anual emitido por el país, en millones de toneladas (Mt).</li>
+                    <li><strong>Por habitante (co2_per_capita):</strong> emisiones anuales divididas por la población, en toneladas por persona.</li>
+                    <li><strong>Porcentaje global (share_global_co2):</strong> parte porcentual de las emisiones mundiales de CO₂ atribuida al país ese año.</li>
+                    <li><strong>CO₂ por PIB (co2_per_gdp):</strong> intensidad de carbono: emisiones por unidad de PIB real ajustado por inflación y diferencias de precios entre países (PPA). Un valor menor significa menos CO₂ por unidad de actividad económica.</li>
+                    <li><strong>Población (population):</strong> población total estimada del país.</li>
+                    <li><strong>PIB real (gdp):</strong> producto interior bruto total ajustado por inflación; el dataset lo expresa en dólares internacionales constantes ajustados por PPA.</li>
+                </ul>
+                <p>Algunas métricas tienen datos faltantes para ciertos países y años; estos no se colorean en el mapa.</p>
+            </details>
+        </section>
+        <section class="map-panel trend-panel" aria-labelledby="trend-title">
+            <div class="map-heading">
+                <div><h3 id="trend-title" class="map-title">Evolución a lo largo del tiempo</h3>
+                    <p id="trend-status" class="status" role="status">Elige un país o compara todos.</p>
+                </div>
+                <div class="controls">
+                    <label for="country">País</label>
+                    <select id="country" disabled><option value="__all__">Todos los países</option></select>
+                    <label for="trend-metric">Métrica</label>
+                    <select id="trend-metric" disabled>
+                        <option value="co2">Emisiones totales (Mt)</option>
+                        <option value="co2_per_capita">Por habitante (t)</option>
+                        <option value="share_global_co2">Porcentaje del CO₂ global (%)</option>
+                        <option value="co2_per_gdp">CO₂ por unidad de PIB (kg / $)</option>
+                        <option value="population">Población (personas)</option>
+                        <option value="gdp">PIB real (US$)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="co2-trend" aria-label="Gráfico de líneas de evolución de la métrica por país"></div>
+            <p class="source">Al elegir “Todos los países”, las líneas más tenues facilitan la comparación global. Haz clic en una entrada de la leyenda para ocultar o mostrar un país.</p>
         </section>
     </main>
     </div>
